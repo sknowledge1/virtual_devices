@@ -1,0 +1,21 @@
+{
+  "collector": "0.8.0",
+  "devices": [
+    {
+      "folder": "octo-1021-2612272722",
+      "outputs": [
+        "unsure",
+        "unsure",
+        "unsure",
+        "unsure",
+        "unsure",
+        "unsure",
+        "unsure",
+        "unsure"
+      ]
+    }
+  ],
+  "format": 1,
+  "recorded": "2026-12-27",
+  "system": "linux"
+}
