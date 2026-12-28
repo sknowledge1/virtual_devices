@@ -49,5 +49,5 @@ git commit -m "Coverage: the new recordings are listed" docs/coverage.md README.
 git push
 ```
 
-If you cannot push to the contributor's branch, merge first and update `main` right after. Until then every other pull request fails
-with the stale catalogue.
+If you cannot push to the contributor's branch, merge first and update `main` right after. Until then every pull request that changes anything
+but recordings fails with the stale catalogue.

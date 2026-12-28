@@ -91,7 +91,8 @@ The folders you send, each with a README, and the updated [catalogue](coverage.m
 - `device.json` lists what was replaced in the device's reports and what is missing.
 
 Nobody knows yet what every byte means. `local/recorder/names.txt` lists the texts still in the text fields, the feature reports and the
-first reading of each status report. It leaves out later readings and the labels in `pages.jsonl`. It can miss short words, and ones with several
+first reading of each status report. It leaves out later readings and the labels in `pages.jsonl`. It finds only Latin, Greek and
+Cyrillic words, and can miss short ones and those with several
 accented letters such as `Łódź` or `été`. So look through the files for your own names too, and hide one with:
 
 ```sh

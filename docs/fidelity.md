@@ -116,7 +116,7 @@ curves up to 1000, unlike what the Windows software writes. Where they come from
 | After an unsaved write `0x0F` shows the checksum of the settings before it: `119C`, `5C1F`, `8A9A` for three in a row. A names write leaves it alone. The first report after a save shows the current one | measured, R:b1 |
 | After a power-on it shows the settings served | seen, V |
 | Unsaved settings survive a USB replug with the 12 V on, without a restart | seen, R:b6 |
-| Save bytes 1 to 8 other than the known ones save nothing | assumed |
+| Save bytes 1 to 8 other than the known ones save nothing. Byte 4, `02`, may name what to save | assumed |
 | The rest of a 1200 s step of operating time is lost at a power cut | open, chosen |
 | Factory names of fans 1 to 4, LED controllers, sensors 2 to 4, flow and software sensors are the dump's | assumed |
 
@@ -129,7 +129,7 @@ curves up to 1000, unlike what the Windows software writes. Where they come from
 | Curve interpolation rounds the change from the left point toward zero | measured, R:b13 |
 | P is signed. `0x8000` and `0xFFFF` gave 0 at +2 K. `0x8000` gave 12.80 % at −0.10 K, `0xFFFF` 0.01 % at −5 K | measured, R:b14 |
 | With minimum 60 % above maximum 40 % the formula holds and rounds toward zero: 10.50 % gave 57.90 %, 10.39 % gave 57.93 % | measured, R:b14 |
-| Preset 33.33 % at scale 1.234 gave 41.12 %. Output offsets +70 and −50 % gave 100 and 0 % | measured, R:b9 |
+| Preset 33.33 % at scale 1.234 gave 41.12 %. Output offset +70 % gave 100 %, input offset −50 % gave 0 % | measured, R:b9 |
 | Scale 2 leaves a 40 % fallback at 40 % | measured, R:b10 |
 | Software sensor 16 at 31.01 °C gave 54.03 % on a curve with unit 3, 5 or 8. Other sensors and units are taken alike | measured, R:b8, rest assumed |
 | Preset 0 % gives 0 % even with hold minimum | assumed, model |
@@ -168,7 +168,7 @@ Output 8 is empty. They describe one installation.
 | The D5 reads about 800 rpm from 1 to 30 % and 4813 at 100 %. At 0 % it runs at full speed, as the OCTO then sends no PWM signal | measured, R:e1, R:e2, cause assumed |
 | It changes by at most 1100 rpm a second | fitted, R:e3 |
 | It draws 0 mA from the OCTO, having its own supply. With every fan at 0 % its current word read 5 to 6, which the model leaves out | measured, R:e1, R:e2 |
-| The OCTO shows a new speed each second. A change above 100 rpm shows at once, a smaller one closes by 1/32 a second. 0 comes about 3 s after the pulses stop | fitted to 65 series, 0.7 rpm RMS, R:e1 to R:e4 |
+| The OCTO shows a new speed each second. A change above 100 rpm shows at once, a smaller one closes by 1/32 a second, in steps of about 2 rpm. 0 comes about 3 s after the pulses stop | fitted to 65 series, 0.7 rpm RMS, R:e1 to R:e4 |
 | Some stops read 0 after 1 to 1.6 s | measured, R:e3, not modelled |
 | Start boost ends 2 s after the first speed reading, which also clears the no-speed flag | measured, R:e5 |
 | In the 3 % boost cycle fan 2 peaked at 760 to 950 rpm, the model at about 600 | measured, R:e5 |
@@ -244,10 +244,11 @@ sensors. Only the device's owner stops it, and a test that sends bulk packets be
 | b5 | A save with a bad checksum |
 | b6 | Why a read at 0 ms was refused and what caused [the wedge](#reports-and-timing). In the simulator only |
 | b7 | Software sensor and override packets with a bad checksum or length |
-| b11, b12 | Override echo on channels 0 to 6 and 9, never the pump's. Strip words with a scale, and with strips on |
-| b14 | Modes above 10, sources 21 to `0xFFFE`, I or D above 32767, profile 0 or 5, signal output 4 |
+| b11 | Override echo on channels 0 to 5, only with neutral values plus an input offset of 0.01 K, and on channel 9. **Never channel 6, the pump** |
+| b12 | Strip words with a scale, and with strips on |
+| b14 | Modes above 10, sources 21 to `0xFFFE`, I or D above 32767, profile 0 or 5, signal output 4. The profile unsaved, the signal output only with nothing connected |
 | b15 | D large enough to overflow |
-| b16 | How often curve, fallback, follow and boost are evaluated |
+| b16 | How often curve, fallback, follow and boost are evaluated. Curve, follow and target outputs moved in the same report as a 0.01 K change of sensor 1 (**measured**, R:b13, R:b14) |
 | b17, b18 | The flow alarm's bit and delay. A reading equal to the limit |
 | b19 | Unknown LED effects stored and read back. aqdctl reports yes |
 | b21 | What a bus reset alone does to overrides, software sensors and unsaved settings |
@@ -272,11 +273,14 @@ sensors. Only the device's owner stops it, and a test that sends bulk packets be
 | d4 | Running state, I sum and D memory at power-on |
 | d5, d6 | Why old settings came back. The rest of a 1200 s step |
 | d7 | Flow from pulses and correction, flow as a source, the flow alarm with real flow |
-| d8 | The signal output in each mode, on alarms now or earlier |
+| d8 | The signal output in each mode, on alarms now or earlier, and its pulses per alarm |
 | d9 | Sensor offsets in reports and control, read signed, below 0 °C |
 | d10, d11 | The electrical waveform of a fan. Small speeds or voltage swings on an empty header |
 | d12 | Factory settings and names of a new OCTO. Never by a factory reset |
 | d13 | Strip brightness and effects on an RGBpx strip |
+
+Also open, without a test: what firmware below 1017 does with an override, the colour gradient's default flags `0x0007`
+(the notes give `0x08` and `0x10`), and whether endpoint 0 stalls or stays silent while a request hangs.
 
 **Not to try on a real OCTO:**
 

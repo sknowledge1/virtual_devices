@@ -27,7 +27,7 @@ bytes, as no OCTO transfer is one. What the OCTO would do is **open**.
 The simulator is the usb-host side, a plain TCP server that needs no root. It is written from the
 [protocol document](https://gitlab.freedesktop.org/spice/usbredir/-/blob/main/docs/usb-redirection-protocol.md),
 version 0.7, and copies no code. usbredir's libraries are LGPL-2.1-or-later, its `usbredirect` tool
-GPL-2.0-or-later, QEMU's `hw/usb/redirect.c` is MIT.
+GPL-2.0-or-later, QEMU's `hw/usb/redirect.c` is MIT. The document itself carries no licence notice.
 
 Where the document is unclear, `usbredirhost.c` (commit f4406c50) and QEMU's `redirect.c` (master
 7223ad1c, the same logic as 11.1.3) decide. These points are **decoded** from them:
@@ -43,6 +43,7 @@ Where the document is unclear, `usbredirhost.c` (commit f4406c50) and QEMU's `re
 - A control request left hanging ends after 5 s with status 5.
 - After `device_disconnect` the device may come back only once QEMU has acknowledged it. The guest
   saw it 0.4 s later (**measured**).
+- QEMU sends `filter_reject` when its `filter=` rules, the capabilities, the speed or `ep_info` do not suit it. The simulator then stays idle.
 - QEMU stalls a control transfer above 4096 bytes itself. A VM started paused says hello only when it runs.
 - QEMU drops status pieces above 2000 waiting ones. `usbredirhost` drops them above 800 in its own
   queue, and so does the simulator, so a slow guest never blocks the device.
@@ -116,7 +117,7 @@ From Coldplate's code of December 2026 (**decoded**). Its limits a simulated OCT
 | Overrides | Echoed in the status, else sent again with each report. None below firmware 1017 |
 
 It sends software sensors with each status report, reads settings and names every 5 s, and saves
-3.8 s after the last write. Before a profile switch it sends the query, as the Windows software does.
+3.8 s after the last write, a write still unsaved at once when the computer sleeps or the service stops. Before a profile switch it sends the query, as the Windows software does.
 
 ## Windows
 
@@ -133,7 +134,8 @@ It asked for no string `0xEE`, as the BOS has an MS OS 2.0 set. That set binds W
 without a driver file of the Windows software. Without it, the software could not reach the bulk
 endpoints (**assumed**). Interface 1 gets the HID driver, which reads features with the length of
 the longest one, 1631. The serial is the device's instance ID. After three failures in the first
-steps Windows shows "Unknown Device" (**reported** by Microsoft). A stalled SET_IDLE is ignored, a stalled
+steps Windows shows "Unknown Device". If the BOS head can be read but not the whole, enumeration fails. An
+invalid serial is dropped for an ID made from the port (all **reported** by Microsoft). A stalled SET_IDLE is ignored, a stalled
 `0x83` reset and read again, and a late bulk answer waited for (**assumed**). QEMU logs every failed transfer,
 stalls too, as -121 and leaves old data in its buffer.
 
@@ -182,8 +184,8 @@ Coldplate's [protocol notes](https://github.com/sknowledge1/Coldplate/blob/main/
 
 - **Sound bars, 12 Dec 2026.** Tones of three seconds, left, right or both, at 125, 500, 1000, 2000 and 8000 Hz. With
   one source 96 of 192 packets carried a signal, with six controllers 840 of 974. All 1166 checksums were right.
-  Bytes 1 and 5 followed left and right, 9 the low, 13 and 17 other bands, 25 the combined volume. A left
-  tone of 125 Hz gave `E1 00 D6 00 00 BF` there, 1000 Hz on both `E1 E1 00 EC EC E1`. The other 42 data bytes stayed zero.
+  Bytes 1 and 5 followed left and right, 25 the combined volume. In bytes 1, 5, 9, 13, 17 and 25 a left
+  tone of 125 Hz gave `E1 00 D6 00 00 BF`, 1000 Hz on both `E1 E1 00 EC EC E1`. The other 42 data bytes stayed zero.
 - **Flash, slider and shift, 13 Dec 2026.** Three controllers at once. For a steady left tone the first
   twelve data bytes were `ff000000 000000ff 0000ffe1`. With the inputs reversed on the slider, all 889
   packets had its four bytes reversed. With a steady low tone the trigger cleared while the level

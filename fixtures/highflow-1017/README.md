@@ -6,4 +6,4 @@
 `pages.jsonl` was read on 2026-12-26 with Coldplate's device collector 0.6.2 on Windows, which only read. `reactions.jsonl` was
 recorded with collector 0.6.0 on 2026-12-24.
 
-[Recorded devices](../README.md) explains the files, and `device.json` lists what was replaced or left out.
+[Recorded devices](../README.md) explains the files. In this format `device.json` does not list what was replaced or left out.

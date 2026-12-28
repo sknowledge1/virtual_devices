@@ -87,7 +87,7 @@ with that report.
 |---|---|---|
 | `garbage` | `status`, `reads` | Random bytes |
 | `checksum` | `settings`, `names` | Wrong checksum |
-| `slow` | `reads`, `writes` | Answer 1500 ms late |
+| `slow` | `settings`, `names`, `query`, `writes` | Answer 1500 ms late |
 | `latency` | every request | Every answer 50 ms late |
 | `stall`, `hang` | `writes` | Refused, or never answered. Nothing is applied |
 | `reject` | `writes` | Acknowledged and not kept |
@@ -101,7 +101,8 @@ with that report.
 | `busy` | `settings`, `names` | Refuses a read within 5 ms of a settings write |
 | `wedge` | settings, names, save | The second gap of at most 100 ms between settings writes hangs without a change. Then these requests stall until a USB reset, unplugging, a power cut or the fault's end. Status reports go on |
 
-`busy` and `wedge` model [a single incident](fidelity.md#reports-and-timing) whose cause is **open**.
+`busy` and `wedge` model [a single incident](fidelity.md#reports-and-timing) whose cause is **open**. **Assumed**: the 5 ms window, `busy` on names, that saves
+stall too, and that a USB reset clears the wedge. Only a replug was seen to clear it.
 
 ### Simulated world
 
@@ -127,7 +128,7 @@ has the numbers.
 | `python3 -m virtual_devices check fixtures/octo-1020` | One recording or setup file: form, serial placeholder, every descriptor and report, two rounds of status, every recorded write at its time. Exit 1 on a difference |
 | `python3 -m bench.replay` | The OCTO model against [recorded observations](../bench/README.md#offline-replay) |
 | `python3 -m virtual_devices verify ../Coldplate` | Catalogue, report layouts and power limits against Coldplate's definitions, with a saved restart |
-| `python3 -m vm.check_devices octo:1020` | Serial, product, report ID, size and pace in a [throwaway Linux guest](guests.md#linux). Without a name it takes the whole catalogue |
+| `python3 -m vm.check_devices octo:1020` | Serial, product, report ID, size and pace in a [throwaway Linux guest](guests.md#linux). Without a name it takes the whole catalogue. `aquaero6:2104` fails on a guest kernel [whose driver turns it away](models.md#an-aquaero-without-its-keyboard-and-mouse) |
 
 `tests/golden.py` turns the OCTO 1021 recordings into a folder with reactions. What was not
 recorded then, such as outputs 1 to 7 while output 8 was tested, comes from the virtual OCTO and proves nothing.

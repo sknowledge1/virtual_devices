@@ -15,13 +15,13 @@ LIMITS = {
     "CONTRIBUTING.md": 440,
     "README.md": 660,
     "bench/README.md": 1800,
-    "docs/fidelity.md": 3900,
+    "docs/fidelity.md": 4000,
     "docs/guests.md": 770,
     "docs/models.md": 2050,
     "docs/recording.md": 1480,
-    "docs/running.md": 1170,
+    "docs/running.md": 1200,
     "docs/safety.md": 430,
-    "docs/usb.md": 2050,
+    "docs/usb.md": 2100,
     "fixtures/README.md": 1620,
     "fixtures/octo-1021/descriptors/README.md": 280,
 }
@@ -65,7 +65,8 @@ def broken(root):
     out = []
     for name, path in pages(root).items():
         text = re.sub(r"`[^`\n]*`", "", prose(path))
-        for target in re.findall(r"\]\(([^)\s]+)\)", text):
+        for target in re.findall(r"""\]\(([^)\s]+)(?: "[^"]*")?\)|\bsrc="([^"]+)"|^\[[^\]]+\]: (\S+)""", text, re.M):
+            target = "".join(target)
             if re.match(r"[a-z]+:", target):
                 continue
             file, _, anchor = target.partition("#")
@@ -101,9 +102,9 @@ class Docs(unittest.TestCase):
     def test_a_dead_link_is_found(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            (root / "a.md").write_text("# One `two`\n[x](#one-two) [y](b.md#there) [z](b.md#gone) [q](c.md)\n", encoding="utf-8")
+            (root / "a.md").write_text("# One `two`\n[x](#one-two) [y](b.md#there) [z](b.md#gone) [q](c.md \"t\")\n\n[r]: d.md\n", encoding="utf-8")
             (root / "b.md").write_text("## There\n", encoding="utf-8")
-            self.assertEqual(broken(root), ["a.md: b.md#gone", "a.md: c.md"])
+            self.assertEqual(broken(root), ["a.md: b.md#gone", "a.md: c.md", "a.md: d.md"])
 
 
 if __name__ == "__main__":

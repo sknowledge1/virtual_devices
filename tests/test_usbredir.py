@@ -387,7 +387,8 @@ class HandshakeTest(ServerTest):
 
 
 class ControlTest(ServerTest):
-    def test_get_descriptor_reply_matches_the_protocol_document(self):
+    def test_get_descriptor_reply_matches_the_recorded_run(self):
+        # Seen with QEMU 11.1.3 and Linux 7.3.6 on 9 Dec 2026.
         guest = self.connect()
         guest.sock.sendall(bytes.fromhex("640000000a00000030 00c902 00000000") + bytes.fromhex("80068000000100001200"))
         self.assertEqual(guest.raw(16).hex(), "640000001c00000030" + "00c90200000000")

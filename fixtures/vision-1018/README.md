@@ -6,4 +6,4 @@
 `pages.jsonl` was read on 2026-12-26 with Coldplate's device collector 0.6.2 on Windows, which only read. How the
 device reacts to writes is **open**.
 
-[Recorded devices](../README.md) explains the files, and `device.json` lists what was replaced or left out.
+[Recorded devices](../README.md) explains the files. In this format `device.json` does not list what was replaced or left out.

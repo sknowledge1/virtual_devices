@@ -108,7 +108,7 @@ class DeviceCase(unittest.TestCase):
 
 
 class Enumeration(DeviceCase):
-    def test_linux_plug_in_as_hosts_md_3(self):
+    def test_linux_plug_in_as_in_usb_md(self):
         clock, device, host = self.make()
         descriptors = fixture("usb-descriptors.bin")
         self.assertEqual(host.get(0x80, 6, 0x0100, 0, 64).data, descriptors[:18], "docs/usb.md, Linux, desc")
@@ -128,7 +128,7 @@ class Enumeration(DeviceCase):
         self.assertEqual(host.get(0x81, 6, 0x2200, 1, 60).data, fixture("hid-report-descriptor-hidraw5.bin"))
         self.assertEqual(device.get_configuration(), 1)
 
-    def test_windows_requests_as_hosts_md_5(self):
+    def test_windows_requests_as_in_usb_md(self):
         clock, device, host = self.make()
         self.assertEqual(host.get(0x80, 6, 0x03EE, 0, 0x12).data, fixture("descriptors/string0xEE.bin")[:0x12])
         self.assertEqual(host.get(0xC0, 7, 0, 7, 178).data, fixture("descriptors/msos20.bin"))
@@ -778,7 +778,7 @@ class Sessions(DeviceCase):
         for _ in range(3):
             clock.advance(1000)
             seen.append(u16(host.status(), 0x0F))
-        self.assertIn(saved, seen[:2], "fidelity.md, Settings, save and power: within 1.04 s")
+        self.assertIn(saved, seen[:2], "octo-protocol.md: within 1.04 s")
         device.bulk_out(0x02, vector("query-01"))
         self.assertEqual(device.bulk_in(0x81, 64).data[9], 2)
 

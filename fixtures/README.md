@@ -51,7 +51,7 @@ Every offset counts from the report ID.
 
 ### device.json
 
-Format 1 has only the keys marked 1, and the player works the others out. New folders are format 2.
+Format 1 has only the keys marked 1 and no list of what was replaced. The player works the others out. New folders are format 2.
 
 | Key | Format | Meaning |
 |---|---|---|
