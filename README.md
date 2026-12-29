@@ -91,7 +91,7 @@ Keep your current wiring, settings and firmware.
 
 - On Linux, the [read-only recorder](docs/recording.md) takes about two minutes
   per device, or one to three hours with the pages of the Windows software.
-- On Linux or Windows, the [Coldplate Device Collector](https://github.com/sknowledge1/Coldplate/blob/main/collect_devices/README.md)
+- On Linux or Windows, the [Coldplate Device Collector](https://github.com/sknowledge1/Coldplate_collector)
   (0.6.0 or newer) needs no Python or VM. On Linux, optional tests change and
   restore settings only with your approval for that device.
 

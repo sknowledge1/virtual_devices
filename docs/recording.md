@@ -7,7 +7,7 @@ Make a virtual copy of an Aqua Computer device you own and send it here as a pul
 |---|---|---|
 | `python3 -m recorder --no-vm` | What the device says about itself | About two minutes per device |
 | `python3 -m recorder` | Also every page of the Windows software and what each control writes | One to three hours, mostly without you, and [the things below](#what-it-needs) |
-| [Coldplate Device Collector](https://github.com/sknowledge1/Coldplate/blob/main/collect_devices/README.md) 0.6.0 or newer | A recording from Linux or Windows. On Linux, after a yes for that device, also how it reacts to changed settings, which it puts back | One download, no Python, no virtual machine |
+| [Coldplate Device Collector](https://github.com/sknowledge1/Coldplate_collector) 0.6.0 or newer | A recording from Linux or Windows. On Linux, after a yes for that device, also how it reacts to changed settings, which it puts back | One download, no Python, no virtual machine |
 
 This page is about the recorder. It never writes to a device, so a run of the collector helps after it too. You can start with the
 short way and run the full one later, as long as you keep the folder `local/`. If your recording was merged in between, only the pages are added.
