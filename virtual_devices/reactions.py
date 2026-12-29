@@ -13,6 +13,9 @@ from . import recorded
 TESTS = ("drives", "expiry", "store", "range", "steps", "holds", "jumps", "boost", "control", "override", "name", "offset",
          "limits", "flow", "preset", "sensor", "feed", "same", "pump-stop", "restore")
 ANSWERS = "ok", "refused", "none"
+STOPS = ("person", "no-readings", "device-restarted", "water-warmer", "water-hot", "near-alarm-limit",
+         "computer-hot", "pump-signal-lost", "pump-power-low", "low-flow", "pressure", "alarm", "helper-ended",
+         "device-test-failed", "restore-failed")
 HEAD = {"reactions", "collector", "recorded"}
 KEYS = {"test", "step", "at", "write", "answer", "took", "read", "status"}
 
@@ -86,7 +89,9 @@ def read(folder):
     features, last, steps, at = recorded.features(folder), None, [], 0
     lines = (folder / "reactions.jsonl").read_text().splitlines()
     head = json.loads(lines[0])
-    if head.keys() != HEAD or head["reactions"] != 1 or not re.fullmatch(r"\d{4}-\d\d-\d\d", head["recorded"]):
+    if "stopped" in head and head["stopped"] not in STOPS:
+        raise ValueError("reactions.jsonl has an unknown stop reason")
+    if head.keys() - {"stopped"} != HEAD or head["reactions"] != 1 or not re.fullmatch(r"\d{4}-\d\d-\d\d", head["recorded"]):
         raise ValueError("reactions.jsonl does not start with its version, collector and date")
     for number, line in enumerate(lines[1:], 2):
         try:
@@ -113,10 +118,14 @@ def read(folder):
     return head, steps
 
 
-def write(folder, steps, collector, day):
+def write(folder, steps, collector, day, *, stopped=None):
     """Write the file beside the reports in `folder` that its writes refer to."""
     features, last = recorded.features(folder), None
     lines = [{"reactions": 1, "collector": collector, "recorded": day}]
+    if stopped is not None:
+        if stopped not in STOPS:
+            raise ValueError("unknown stop reason")
+        lines[0]["stopped"] = stopped
     for step in steps:
         id_ = step.data[0]
         if step.kind == "feature" and id_ in features:

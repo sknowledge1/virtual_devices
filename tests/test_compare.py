@@ -78,6 +78,20 @@ class Compare(unittest.TestCase):
         self.reaction(old, "refused")
         self.assertIn("replaced", self.report(True))
 
+    def test_full_run_in_a_new_folder_adds_writes_and_keeps_the_first_run(self):
+        self.reaction(self.first, "ok")
+        path = self.first / "reactions.jsonl"
+        shutil.copy(path, self.current / FIRST.name)
+        new = self.copy()
+        self.assertIn("exact duplicate", self.report(True))
+        head, steps = reactions.read(new)
+        steps.append(reactions.Step("steps", 2, 1000, "feature", steps[0].data, "ok", 10, None, []))
+        reactions.write(new, steps, head["collector"], head["recorded"])
+        self.assertIn("KEEP", self.report())
+        self.assertIn("reactions.jsonl: added", self.report())
+        shutil.copy(new / path.name, self.current / FIRST.name)
+        self.assertIn("existing files replaced", self.report(True))
+
     def test_a_recording_takes_no_folder_made_by_hand(self):
         name = recorded.folder_name("highflow", 1018, 1)
         (self.base / name).mkdir()

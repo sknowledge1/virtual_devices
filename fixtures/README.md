@@ -4,9 +4,11 @@ Each folder with a `device.json` is a copy of one real unit, made as [Record you
 `golden/` are older and made by hand. [Running the simulator](../docs/running.md) shows how to play and check them,
 [Recording coverage](../docs/coverage.md) what they cover.
 
-A folder is called `<model>-<firmware>`, and `<model>-<firmware>-<unit>` from the second unit on. Newer collectors make the unit from the
-day and four random digits, such as `2612254821` for 25 December 2026. The player reads model, firmware and unit from `device.json`, not from
-the name.
+Folders use `<model>-<firmware>` or `<model>-<firmware>-<unit>`. The collector uses the date and four random digits for the unit.
+The player reads these fields from `device.json`.
+
+For a fuller run from the same device, keep the first `reactions.jsonl`. Submit the new folder and setup together.
+Link the first recording in the pull request. Check for new writes below. A new unit number alone proves neither new coverage nor independent hardware.
 
 ## Comparing submissions
 
@@ -84,7 +86,8 @@ One line per report: `[ms, what]`, or `[ms, what, id]` for one other than the st
 
 ### reactions.jsonl
 
-The first line is `{"reactions": 1, "collector": "<version>", "recorded": "<date>"}`. Then one line per write, in the order sent.
+The first line is `{"reactions": 1, "collector": "<version>", "recorded": "<date>"}`. An optional `stopped` gives the [reason](../virtual_devices/reactions.py) tests ended early.
+Older copies give no reason. Each following line records one write.
 [The player answers from it](../docs/models.md#writes).
 
 | Key | Meaning |
@@ -95,8 +98,7 @@ The first line is `{"reactions": 1, "collector": "<version>", "recorded": "<date
 | `read` | `same`, `none` if it was not read back, or `[[offset, written, read], …]` where the device kept something else |
 | `status` | `[ms since the write, what]` as in `status.jsonl`. Only the first of the file is whole, and `[]` is the same report again |
 
-`tests/vectors/reactions/octo-1099/` is a small made-up folder with every kind of line. `steps.json` beside it holds the same steps with whole reports in
-hex, to compare another program that writes the file.
+`tests/vectors/reactions/octo-1099/` shows every kind of write. Compare with whole reports in the neighbouring `steps.json`.
 
 ### fit.json
 

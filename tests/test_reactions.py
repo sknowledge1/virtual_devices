@@ -42,6 +42,21 @@ class Vectors(unittest.TestCase):
                                for folder in (copy, FOLDER))
         self.assertEqual(written, wanted)
 
+    def test_early_stop_explains_the_run_without_changing_playback(self):
+        with tempfile.TemporaryDirectory() as root:
+            copy = shutil.copytree(FOLDER, Path(root) / FOLDER.name)
+            reactions.write(copy, vectors(), "test", "2026-12-23", stopped="low-flow")
+            head, steps = reactions.read(copy)
+            self.assertEqual(head["stopped"], "low-flow")
+            self.assertEqual(steps, vectors())
+            self.assertEqual(check(copy)["reactions"], len(steps))
+            path = copy / "reactions.jsonl"
+            rest = path.read_text().splitlines()[1:]
+            for extra in ({"stopped": "unspecified text"}, {"stopped": None}, {"extra": True}):
+                path.write_text("\n".join([json.dumps(head | extra), *rest]))
+                with self.assertRaises(ValueError):
+                    reactions.read(copy)
+
     def test_every_kind_of_line_is_there_and_plays(self):
         lines = [json.loads(line) for line in (FOLDER / "reactions.jsonl").read_text().splitlines()][1:]
         self.assertEqual({line["write"]["kind"] for line in lines}, {"feature", "output", "bulk"})
