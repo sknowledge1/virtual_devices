@@ -1,0 +1,26 @@
+{
+  "collector": "0.10.1",
+  "devices": [
+    {
+      "folder": "highflow-1017-2612319200",
+      "said": {
+        "display": "blank (typed at 84–85 s)",
+        "flow": "water, fittings over 7 mm",
+        "light": "none",
+        "sensors": "no additional sensors connected",
+        "signal": "no",
+        "strips": "none"
+      }
+    },
+    {
+      "folder": "leakshield-1022-2612319200",
+      "said": {
+        "display": "blank (typed at 75–79 s)",
+        "sensors": "none"
+      }
+    }
+  ],
+  "format": 1,
+  "recorded": "2026-12-31",
+  "system": "linux"
+}
