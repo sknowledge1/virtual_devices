@@ -20,7 +20,6 @@ Priorities are **assumed** for review. Missing data may be unavailable on a part
 | High | QUADRO 1034 | Control mappings from the Windows software |
 | High | VISION 1018 | Missing features 0x05, 0x07, 0x09, 0x0a, if returned by the recorder |
 | High | VISION 1018 | Control mappings from the Windows software |
-| Medium | high flow NEXT 1017 | An existing setup in the gap from 50 to 150 l/h |
 | Medium | LEAKSHIELD 1022 | An existing setup with a flow feed |
 | Medium | Any model | Other firmware already installed or an unrepresented configuration |
 | Low | Covered conditions | Independent confirmation with a public reference, without a repeat upload |
@@ -40,8 +39,10 @@ to writes. A dash means there is no such evidence in this recording.
 | [D5 NEXT](../fixtures/d5next-1027-3/) | 1027 | 3 | 120 | 809 B | — | — | — | — |
 | [high flow NEXT](../fixtures/highflow-1017/) | 1017 | 1 | 120 | 682 B | 20 | — | — | 15 |
 | [high flow NEXT](../fixtures/highflow-1017-2/) | 1017 | 2 | 121 | 682 B | — | — | — | — |
+| [high flow NEXT](../fixtures/highflow-1017-2612319200/) | 1017 | 2612319200 | 120 | 682 B | — | — | — | 17 |
 | [LEAKSHIELD](../fixtures/leakshield-1022/) | 1022 | 1 | 241 | 750 B | — | — | — | — |
 | [LEAKSHIELD](../fixtures/leakshield-1022-2/) | 1022 | 2 | 240 | 750 B | — | — | — | — |
+| [LEAKSHIELD](../fixtures/leakshield-1022-2612319200/) | 1022 | 2612319200 | 243 | — | — | — | — | — |
 | [OCTO](../fixtures/octo-1020/) | 1020 | 1 | 121 | 1631 B | 33 | — | — | 51 |
 | [QUADRO](../fixtures/quadro-1034/) | 1034 | 1 | 119 | 961 B | 28 | — | — | — |
 | [VISION](../fixtures/vision-1018/) | 1018 | 1 | 241 | 989 B | 23 | — | — | 1 |
@@ -160,6 +161,25 @@ Status ID 0x01. Feature reports 0x03.
 - External probe — absent
 - Quality — 100 %
 
+### high flow NEXT 1017 · unit 2612319200
+
+Median interval 1009 ms. Observed intervals 211–1013 ms.
+Status ID 0x01. Feature reports 0x03.
+
+**Configuration**
+
+- Water offset — 0.00 °C
+- Probe offset — 0.00 °C
+
+**Operating ranges**
+
+- Flow — 115.7–116.4 l/h
+- Water — 35.62–35.8 °C
+- External probe — absent
+- Quality — 100 %
+
+Recorded reaction tests include flow, limits, name, offset, restore, store.
+
 ### LEAKSHIELD 1022 · unit 1
 
 Median interval 500 ms. Observed intervals 364–505 ms.
@@ -188,6 +208,21 @@ Status ID 0x01. Feature reports 0x03, 0x05.
 - Target — 80 mbar
 - Filled — 174 ml
 - Capacity — 470 ml
+
+### LEAKSHIELD 1022 · unit 2612319200
+
+Median interval 500 ms. Observed intervals 227–505 ms.
+Status ID 0x01. Feature reports —.
+Missing feature reports 0x03.
+
+**Operating ranges**
+
+- Pump feed — absent
+- Flow feed — absent
+- Gauge pressure — 397.7–398.4 mbar
+- Target — 432.6 mbar
+- Filled — absent
+- Capacity — absent
 
 ### OCTO 1020 · unit 1 · hardware 1000
 
