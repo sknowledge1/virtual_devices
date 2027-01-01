@@ -11,7 +11,7 @@
 [![replay: offline](https://img.shields.io/badge/replay-offline-008578)](#quick-start)
 
 [![device profiles: 20](https://img.shields.io/badge/device%20profiles-20-blue)](#device-profiles)
-[![recorded units: 13](https://img.shields.io/badge/recorded%20units-13-7952b3)](docs/coverage.md)
+[![recorded units: 15](https://img.shields.io/badge/recorded%20units-15-7952b3)](docs/coverage.md)
 [![Coldplate: ecosystem](https://img.shields.io/badge/Coldplate-ecosystem-7952b3)](https://github.com/sknowledge1/Coldplate)
 [![licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-blue)](LICENSE)
 

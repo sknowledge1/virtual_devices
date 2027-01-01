@@ -1,0 +1,14 @@
+{
+  "collector": "0.10.1",
+  "devices": [
+    {
+      "folder": "highflow-1017-2612311893"
+    },
+    {
+      "folder": "leakshield-1022-2612311893"
+    }
+  ],
+  "format": 1,
+  "recorded": "2026-12-31",
+  "system": "windows"
+}
