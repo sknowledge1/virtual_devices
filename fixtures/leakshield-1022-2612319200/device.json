@@ -6,7 +6,7 @@
   "firmware": 1022,
   "unit": 2612319200,
   "interface": 1,
-  "reports": {"1":[[1,1,837],[2,2,11],[3,3,750],[3,5,1028],[3,8,3091]],"2":[]},
+  "reports": {"1":[[1,1,837],[2,2,11],[3,3,750],[3,5,1028],[3,8,3091]]},
   "byteorder": "big",
   "firmware_offset": 13,
   "serial_offset": 3,
@@ -71,6 +71,7 @@
     {"length":522,"offset":315,"report":[1,1],"why":"unexplained"}
   ],
   "missing": [
+    {"what":"hid-report-descriptor-2.bin","why":"the collector read no bytes"},
     {"what":"feature 0x03","why":"unexplained"},
     {"what":"feature 0x05","why":"picture"}
   ],
