@@ -191,6 +191,7 @@ def descriptors(folder, virtual, found):
         number = int(path.stem[6:])
         wanted.append((0x80, STRING << 8 | number, 0x0409 if number else 0, path.read_bytes()))
     for path in folder.glob("hid-report-descriptor-*.bin"):
+        found.of("descriptors", path.stat().st_size, f"{path.name} is empty. Leave it out and list it in device.json")
         wanted.append((0x81, HID_REPORT << 8, int(path.stem.rpartition("-")[2]), path.read_bytes()))
     if (folder / "bos.bin").is_file():
         wanted.append((0x80, BOS << 8, 0, (folder / "bos.bin").read_bytes()))

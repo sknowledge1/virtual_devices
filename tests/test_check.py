@@ -161,6 +161,11 @@ class KeptBack(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "hid-report-descriptor-1.bin is not there, and device.json does not say why"):
             check(self.folder)
 
+    def test_an_empty_descriptor_is_refused(self):
+        (self.folder / "hid-report-descriptor-1.bin").write_bytes(b"")
+        with self.assertRaisesRegex(ValueError, "hid-report-descriptor-1.bin is empty"):
+            check(self.folder)
+
     def test_the_interface_with_the_reports_needs_its_descriptor(self):
         self.without(0, "{}")
         with self.assertRaisesRegex(ValueError, "FileNotFoundError"):
